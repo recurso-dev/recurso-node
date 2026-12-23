@@ -10,10 +10,10 @@ import type { Recurso, Subscription, Customer, Invoice, Organization, ChurnAlert
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function _assertResponsesAreTyped(client: Recurso): Promise<void> {
-    // Single-resource create returns the concrete resource, not an opaque object.
+    // Single-resource create returns the wrapped `{ data }` envelope.
     const sub = await client.subscriptions.create({ customer_id: 'c', plan_id: 'p' });
-    const subId: string | undefined = sub.id;
-    const subStatus = sub.status; // SubscriptionStatus enum, not JsonValue
+    const subId: string | undefined = sub.data?.id;
+    const subStatus = sub.data?.status; // SubscriptionStatus enum, not JsonValue
     void subId;
     void subStatus;
 
