@@ -1367,3 +1367,5 @@ export class Recurso {
             this.post<Res<'joinWaitlist'>>('/waitlist', data),
     };
 }
+
+export { verifyWebhookSignature, WEBHOOK_SIGNATURE_HEADER } from './webhooks';
